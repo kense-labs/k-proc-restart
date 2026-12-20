@@ -15,5 +15,12 @@ fn main() {
 
     // 03: after window expires, history resets cleanly
     assert(proc_restart::evaluate_restart(pol, 100, dec) == 0 && dec.should_restart && dec.delay_ms == 100 && dec.window_crashes == 1);
+
+    // 04: invalid policy & clock regression diagnostics
+    var bad_pol = proc_restart::RestartPolicy { window_sec: 0, .. };
+    let rc_cfg = proc_restart::evaluate_restart(bad_pol, 10, dec);
+    assert(rc_cfg == 1 && proc_restart::restart_diagnostic(rc_cfg) == "invalid restart policy or clock regression");
+    assert(proc_restart::evaluate_restart(pol, 50, dec) == 1);
+    assert(proc_restart::restart_diagnostic(0) == "ok");
     print("E2E OK");
 }
