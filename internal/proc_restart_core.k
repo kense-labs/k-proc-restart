@@ -1,4 +1,4 @@
-namespace core;
+namespace proc_restart_core;
 import std;
 
 fn exp_delay(base_ms: i64, max_ms: i64, attempt: i64) -> i64 {

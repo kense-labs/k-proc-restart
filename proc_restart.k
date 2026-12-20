@@ -1,6 +1,6 @@
 namespace proc_restart;
 import std;
-import .internal.core;
+import .internal.proc_restart_core;
 
 struct RestartDecision {
     should_restart: bool = false,
@@ -49,7 +49,7 @@ fn evaluate_restart(pol: RestartPolicy&, now_sec: i64, out: RestartDecision&) ->
     }
     pol.hist[pol.hist_len] = now_sec;
     pol.hist_len += 1;
-    let d = core::exp_delay(pol.base_delay_ms, pol.max_delay_ms, pol.hist_len);
+    let d = proc_restart_core::exp_delay(pol.base_delay_ms, pol.max_delay_ms, pol.hist_len);
     out = RestartDecision { should_restart: true, delay_ms: d, window_crashes: pol.hist_len };
     return 0;
 }
