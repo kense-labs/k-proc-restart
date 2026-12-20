@@ -1,6 +1,6 @@
 # k-proc-restart
 
-K0135 · 重启退避历史 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0135 · 重启退避历史 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 滑动窗口指数退避与崩溃熔断器，记录窗口内崩溃次数，达到上限时熔断停机，否则输出封顶指数退避时延。
 
@@ -11,7 +11,7 @@ K0135 · 重启退避历史 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_restart;`：
 
 ```sh
-k add kense-labs/k-proc-restart --version "^0.1.0"
+k add kense-labs/k-proc-restart --version "^0.1.1"
 k lock
 k audit
 ```
