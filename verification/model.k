@@ -32,4 +32,12 @@ fn main() {
             }
         }
     }
+    var pol = proc_restart::RestartPolicy { window_sec: 10, max_crashes: 2, base_delay_ms: 50, max_delay_ms: 400, .. };
+    var dec = proc_restart::RestartDecision { .. };
+    let d1 = proc_restart::next_delay_ms(pol, 10);
+    let _ = proc_restart::evaluate_restart(pol, 10, dec);
+    let _ = proc_restart::evaluate_restart(pol, 11, dec);
+    law(k, true, d1 == 50 && proc_restart::is_tripped(pol, 12), proc_restart::crashes_in_window(pol, 12) == 2 && proc_restart::next_delay_ms(pol, 12) == 0); k += 1;
+    proc_restart::reset_history(pol);
+    law(k, true, !proc_restart::is_tripped(pol, 5), proc_restart::crashes_in_window(pol, 5) == 0 && proc_restart::next_delay_ms(pol, 5) == 50); k += 1;
 }

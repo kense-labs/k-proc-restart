@@ -3,8 +3,12 @@
 建议导入名为 `proc_restart`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-evaluate_restart(input, options) -> Result
-restart_diagnostic(error) -> Diagnostic
+evaluate_restart(pol: RestartPolicy&, now_sec: i64, out: RestartDecision&) -> i64
+reset_history(pol: RestartPolicy&)
+crashes_in_window(pol: RestartPolicy&, now_sec: i64) -> i64
+is_tripped(pol: RestartPolicy&, now_sec: i64) -> bool
+next_delay_ms(pol: RestartPolicy&, now_sec: i64) -> i64
+restart_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

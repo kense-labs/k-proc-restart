@@ -24,6 +24,36 @@ inline fn restart_diagnostic(rc: i64) -> const u8[:] {
     return "crash loop circuit breaker tripped";
 }
 
+inline fn reset_history(pol: RestartPolicy&) {
+    pol.hist_len = 0;
+    pol.last_sec = 0;
+}
+
+inline fn crashes_in_window(pol: RestartPolicy&, now_sec: i64) -> i64 {
+    if now_sec < pol.last_sec { return -1; }
+    var count: i64 = 0;
+    for i in pol.hist_len {
+        if now_sec - pol.hist[(i) & 15] <= pol.window_sec {
+            count += 1;
+        }
+    }
+    return count;
+}
+
+inline fn is_tripped(pol: RestartPolicy&, now_sec: i64) -> bool {
+    let c = crashes_in_window(pol, now_sec);
+    return c >= pol.max_crashes;
+}
+
+inline fn next_delay_ms(pol: RestartPolicy&, now_sec: i64) -> i64 {
+    if pol.window_sec < 1 || pol.max_crashes < 1 || pol.max_crashes > 16 || pol.base_delay_ms < 1 || pol.max_delay_ms < pol.base_delay_ms {
+        return 0;
+    }
+    let c = crashes_in_window(pol, now_sec);
+    if c < 0 || c >= pol.max_crashes { return 0; }
+    return proc_restart_core::exp_delay(pol.base_delay_ms, pol.max_delay_ms, c + 1);
+}
+
 inline fn evaluate_restart(pol: RestartPolicy&, now_sec: i64, out: RestartDecision&) -> i64 {
     out = RestartDecision { .. };
     if pol.window_sec < 1 || pol.max_crashes < 1 || pol.max_crashes > 16 || pol.base_delay_ms < 1 || pol.max_delay_ms < pol.base_delay_ms {

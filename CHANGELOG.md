@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-restart` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `reset_history`, `crashes_in_window`, `is_tripped`, and `next_delay_ms` to complete the `proc_restart` API.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
