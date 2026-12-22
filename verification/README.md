@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `3c6cd819de0f8b4e1b316f7307de393944e4e5a1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b3447d2a5ed8bea8682dd09d3a4d9cbb85958747`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为滑动窗口指数退避与崩溃熔断器，记录窗口内崩溃次数，达到上限时熔断停机，否则输出封顶指数退避时延。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 18 个，为假的有 6 个。
+- [独立判据及枚举](model.k) 生成 26 个观察值，期望为真的有 20 个，为假的有 6 个。
 - 输入边界为上限 1..3 下连续注入窗口内与跨窗口崩溃时刻，核对退避倍增封顶、窗口过期重置与熔断触发边界。
-- 契约文件 SHA-256 为 `8cc94afdf8e7bd5bfa269e4456007cb723df79e3fb373a85ae89c569bcd12a10`。
+- 契约文件 SHA-256 为 `2d57b0388173de033a0dd38f8c9c603a1521416510861902eb0b89bf606e4ddb`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
 VERDICT: PASS
 ```
 
