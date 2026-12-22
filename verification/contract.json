@@ -4,5 +4,12 @@
   "mutant": [
     "if in_window >= pol.max_crashes",
     "if in_window > pol.max_crashes"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 24,
+    "previousSource": "3c6cd819de0f8b4e1b316f7307de393944e4e5a1",
+    "preservedRowsSha256": "c2f14f6554864513d68a7ab075e4d330c3f67341e93929a2b1854ecaf36e4210"
+  }
 }
